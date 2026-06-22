@@ -1,0 +1,21 @@
+<div class="game-container">
+  <h1>Tic-Tac-Toe</h1>
+
+  @if (winner) {
+    <h2 class="status winner">Winner: {{ winner }}! 🎉</h2>
+  } @else if (isDraw) {
+    <h2 class="status draw">It's a Draw! 🤝</h2>
+  } @else {
+    <h2 class="status">Player Turn: <strong>{{ xIsNext ? 'X' : 'O' }}</strong></h2>
+  }
+
+  <div class="board">
+    @for (square of board; track $index) {
+      <button class="square" [class.x]="square === 'X'" [class.o]="square === 'O'" (click)="makeMove($index)">
+        {{ square }}
+      </button>
+    }
+  </div>
+
+  <button class="reset-btn" (click)="resetGame()">Restart Game</button>
+</div>
